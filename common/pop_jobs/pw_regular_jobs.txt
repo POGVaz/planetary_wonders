@@ -50,7 +50,6 @@ pw_mining_director = {
 
 	weight = {
 		weight = @ruler_job_weight
-		mult = value:job_weights_modifier|JOB|pw_mining_director|RESOURCE|minerals|
 		mult = value:scripted_modifier_job_weight_mult|MODIFIER|planet_jobs_minerals_produces_mult|
 		mult = value:scripted_modifier_job_weight_mult|MODIFIER|pop_job_amenities_mult|
 		modifier = {
@@ -79,6 +78,8 @@ pw_mining_director = {
 			}
 		}
 	}
+
+	inline_script = jobs/pw/ruler_leader_background_weight_common
 }
 
 #Added by Helios Tower
@@ -133,7 +134,6 @@ pw_energy_director = {
 
 	weight = {
 		weight = @ruler_job_weight
-		mult = value:job_weights_modifier|JOB|pw_energy_director|RESOURCE|energy|
 		mult = value:scripted_modifier_job_weight_mult|MODIFIER|planet_jobs_energy_produces_mult|
 		mult = value:scripted_modifier_job_weight_mult|MODIFIER|pop_job_amenities_mult|
 		modifier = {
@@ -163,6 +163,8 @@ pw_energy_director = {
 			}
 		}
 	}
+
+	inline_script = jobs/pw/ruler_leader_background_weight_common
 }
 
 #Added by Demetrius Cornucopia
@@ -254,7 +256,6 @@ pw_agriculture_director = {
 
 	weight = {
 		weight = @ruler_job_weight
-		mult = value:job_weights_modifier|JOB|pw_agriculture_director|RESOURCE|food|
 		mult = value:scripted_modifier_job_weight_mult|MODIFIER|planet_jobs_food_produces_mult|
 		mult = value:scripted_modifier_job_weight_mult|MODIFIER|pop_job_amenities_mult|
 		modifier = {
@@ -287,6 +288,8 @@ pw_agriculture_director = {
 			}
 		}
 	}
+
+	inline_script = jobs/pw/ruler_leader_background_weight_common
 }
 
 #Added by Domed City
@@ -326,13 +329,20 @@ pw_domed_city_test_subject = {
 		}
 	}
 
+	triggered_planet_modifier = {
+		potential = {
+			has_force_of_will_dlc = yes
+			ideologies_enabled = yes
+		}
+		colony_authoritarian_ideological_reach_add = @enforcer_ideological_reach
+	}
+
 	planet_modifier = {
 		planet_jobs_society_research_produces_mult = 0.025
 	}
 
 	weight = {
 		weight = @specialist_job_weight
-		mult = value:job_weights_research_modifier|JOB|pw_domed_city_subject_drone|
 		mult = value:scripted_modifier_job_weight_mult|MODIFIER|planet_jobs_society_research_produces_mult|
 		modifier = {
 			factor = 0.2
@@ -403,6 +413,8 @@ pw_big_brother = {
 		}
 	}
 
+	inline_script = "jobs/enforcer_tag_modifiers"
+
 	planet_modifier = {
 		planet_stability_add = 10
 	}
@@ -429,7 +441,6 @@ pw_big_brother = {
 
 	weight = {
 		weight = @ruler_job_weight
-		mult = value:job_weights_modifier|JOB|pw_big_brother|RESOURCE|unity|
 		modifier = {
 			factor = 0.2
 			has_citizenship_rights = no
@@ -466,6 +477,8 @@ pw_big_brother = {
 			has_slavery_type = { type = slavery_indentured }
 		}
 	}
+
+	inline_script = jobs/pw/ruler_leader_background_weight_common
 }
 
 #Unused
@@ -514,7 +527,6 @@ pw_tourist = {
 
 	weight = {
 		weight = @clerk_job_weight
-		mult = value:job_weights_modifier|JOB|pw_tourist|RESOURCE|trade|
 		mult = value:scripted_modifier_job_weight_mult|MODIFIER|pop_job_amenities_mult|
 		modifier = {
 			factor = 0.25
@@ -592,7 +604,6 @@ pw_poly_artisan = {
 
 	weight = {
 		weight = @specialist_job_weight
-		mult = value:job_weights_modifier|JOB|pw_poly_artisan|RESOURCE|consumer_goods|
 		mult = value:scripted_modifier_job_weight_mult|MODIFIER|pop_job_amenities_mult|
 		modifier = {
 			factor = 0.2
@@ -611,6 +622,29 @@ pw_poly_artisan = {
 		modifier = {
 			factor = 0.1
 			is_domestic_servant = yes
+		}
+	}
+
+	# Same as artisan.
+	leader_background_class_weight = {
+		official = @leader_background_class_match
+		scientist = {
+			base = 0
+			modifier = {
+				add = @leader_background_class_match
+				artisan_is_artificer_trigger = yes
+			}
+		}
+	}
+
+	leader_background_ethic_weight = {
+		ethic_pacifist = @leader_background_ethic_match
+		ethic_materialist = {
+			base = 0
+			modifier = {
+				add = @leader_background_ethic_match
+				artisan_is_artificer_trigger = yes
+			}
 		}
 	}
 }
@@ -652,14 +686,20 @@ pw_diversity_curator = {
 	}
 
 	triggered_planet_modifier = {
+		potential = {
+			has_force_of_will_dlc = yes
+			ideologies_enabled = yes
+		}
+		colony_xenophile_ideological_reach_add = @trader_ideological_reach
+	}
+
+	triggered_planet_modifier = {
 		planet_amenities_add = 160
 		mult = value:scripted_modifier_mult|MODIFIER|pop_job_amenities_mult|
 	}
 
 	weight = {
 		weight = @high_prio_specialist_job_weight
-		mult = value:job_weights_modifier|JOB|pw_diversity_curator|RESOURCE|unity|
-		mult = value:job_weights_research_modifier|JOB|pw_diversity_curator|
 		modifier = {
 			factor = 0.1
 			has_citizenship_rights = no
@@ -681,6 +721,15 @@ pw_diversity_curator = {
 			factor = 1.2
 			has_ethic = ethic_xenophile
 		}
+	}
+
+	# Same as culture worker.
+	leader_background_class_weight = {
+		official = @leader_background_class_match
+	}
+
+	leader_background_ethic_weight = {
+		ethic_xenophile = @leader_background_ethic_match
 	}
 }
 
@@ -720,6 +769,15 @@ pw_degeneracy_curator = {
 		}
 	}
 
+	# Note: "colony_(ethic)_ideological_reach_add" doesn't support xenophobe, at least on Stellaris 4.6.2.
+	# triggered_planet_modifier = {
+	# 	potential = {
+	# 		has_force_of_will_dlc = yes
+	# 		ideologies_enabled = yes
+	# 	}
+	# 	colony_xenophobe_ideological_reach_add = @enforcer_ideological_reach
+	# }
+
 	triggered_planet_modifier = {
 		planet_amenities_add = 160
 		mult = value:scripted_modifier_mult|MODIFIER|pop_job_amenities_mult|
@@ -727,8 +785,6 @@ pw_degeneracy_curator = {
 
 	weight = {
 		weight = @high_prio_specialist_job_weight
-		mult = value:job_weights_modifier|JOB|pw_degeneracy_curator|RESOURCE|unity|
-		mult = value:job_weights_research_modifier|JOB|pw_degeneracy_curator|
 		modifier = {
 			factor = 0.1
 			has_citizenship_rights = no
@@ -746,6 +802,15 @@ pw_degeneracy_curator = {
 			factor = 0.1
 			can_take_servant_job = yes
 		}
+	}
+
+	# Same as culture worker.
+	leader_background_class_weight = {
+		official = @leader_background_class_match
+	}
+
+	leader_background_ethic_weight = {
+		ethic_xenophobe = @leader_background_ethic_match
 	}
 }
 
@@ -787,9 +852,10 @@ pw_grand_archivist = {
 		}
 	}
 
+	inline_script = "jobs/research_tag_modifiers"
+
 	weight = {
 		weight = @specialist_job_weight
-		mult = value:job_weights_research_modifier|JOB|pw_grand_archivist|
 		modifier = {
 			factor = 1.25
 			always = yes
@@ -820,6 +886,15 @@ pw_grand_archivist = {
 				is_shackled_robot = yes
 			}
 		}
+	}
+
+	# same as physicist.
+	leader_background_class_weight = {
+		scientist = @leader_background_class_match
+	}
+
+	leader_background_ethic_weight = {
+		ethic_materialist = @leader_background_ethic_match
 	}
 }
 
@@ -864,6 +939,8 @@ pw_master_archivist = {
 		}
 	}
 
+	inline_script = "jobs/research_tag_modifiers"
+
 	triggered_planet_modifier = {
 		planet_amenities_add = 80
 		mult = value:scripted_modifier_mult|MODIFIER|pop_job_amenities_mult|
@@ -871,7 +948,6 @@ pw_master_archivist = {
 
 	weight = {
 		weight = @ruler_job_weight
-		mult = value:job_weights_research_modifier|JOB|pw_master_archivist|
 		mult = value:scripted_modifier_job_weight_mult|MODIFIER|pop_job_amenities_mult|
 		modifier = {
 			factor = 0.2
@@ -902,6 +978,8 @@ pw_master_archivist = {
 			}
 		}
 	}
+
+	inline_script = jobs/pw/ruler_leader_background_weight_common
 }
 
 #Added by archeology deposit
@@ -942,9 +1020,10 @@ pw_lunar_archivist = {
 		}
 	}
 
+	inline_script = "jobs/research_tag_modifiers"
+
 	weight = {
 		weight = @specialist_job_weight
-		mult = value:job_weights_research_modifier|JOB|pw_lunar_archivist|
 		modifier = {
 			factor = 1.25
 			always = yes
@@ -975,6 +1054,15 @@ pw_lunar_archivist = {
 				is_shackled_robot = yes
 			}
 		}
+	}
+
+	# same as physicist.
+	leader_background_class_weight = {
+		scientist = @leader_background_class_match
+	}
+
+	leader_background_ethic_weight = {
+		ethic_materialist = @leader_background_ethic_match
 	}
 }
 
@@ -1016,6 +1104,8 @@ pw_relic_keeper = {
 		}
 	}
 
+	inline_script = "jobs/priest_modifiers"
+
 	planet_modifier = {
 		# planet_amenities_add = 200
 		planet_stability_add = 5
@@ -1030,8 +1120,6 @@ pw_relic_keeper = {
 	}
 	weight = {
 		weight = @ruler_job_weight
-		mult = value:job_weights_modifier|JOB|pw_relic_keeper|RESOURCE|unity|
-		mult = value:job_weights_research_modifier|JOB|pw_relic_keeper|
 		mult = value:scripted_modifier_job_weight_mult|MODIFIER|pop_job_amenities_mult|
 		modifier = {
 			factor = 0.2
@@ -1062,6 +1150,15 @@ pw_relic_keeper = {
 				}
 			}
 		}
+	}
+
+	# Same as culture worker.
+	leader_background_class_weight = {
+		official = @leader_background_class_match
+	}
+
+	leader_background_ethic_weight = {
+		ethic_spiritualist = @leader_background_ethic_match
 	}
 }
 
@@ -1103,9 +1200,10 @@ pw_tomb_scholar = {
 		}
 	}
 
+	inline_script = "jobs/research_tag_modifiers"
+
 	weight = {
 		weight = @specialist_job_weight
-		mult = value:job_weights_research_modifier|JOB|pw_tomb_scholar|
 		modifier = {
 			factor = 0.2
 			has_citizenship_rights = no
@@ -1124,6 +1222,15 @@ pw_tomb_scholar = {
 			is_enslaved = yes
 			has_slavery_type = { type = slavery_indentured }
 		}
+	}
+
+	# same as physicist.
+	leader_background_class_weight = {
+		scientist = @leader_background_class_match
+	}
+
+	leader_background_ethic_weight = {
+		ethic_materialist = @leader_background_ethic_match
 	}
 }
 
@@ -1172,7 +1279,6 @@ pw_preserver = {
 
 	weight = {
 		weight = @specialist_job_weight
-		mult = value:job_weights_research_modifier|JOB|pw_preserver|
 		modifier = {
 			factor = 0.2
 			has_citizenship_rights = no
@@ -1191,5 +1297,21 @@ pw_preserver = {
 			is_enslaved = yes
 			has_slavery_type = { type = slavery_indentured }
 		}
+	}
+
+	# same as biologist.
+	leader_background_class_weight = {
+		scientist = @leader_background_class_match
+	}
+
+	leader_background_ethic_weight = {
+		ethic_xenophile = {
+			base = 0
+			modifier = {
+				add = @leader_background_ethic_match
+				biologist_is_zookeeper_trigger = yes
+			}
+		}
+		ethic_materialist = @leader_background_ethic_match
 	}
 }

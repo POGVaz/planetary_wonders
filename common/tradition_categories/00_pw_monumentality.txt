@@ -50,7 +50,7 @@ tradition_pw_monumentality = {
 		}
 		modifier = {
 			factor = 2
-			has_ethic = ethic_fanatic_pacifist
+			is_fanatic_pacifist = yes
 		}
 	}
 }

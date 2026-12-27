@@ -801,7 +801,7 @@ pw_determine_peace_stability_modifier = {
 
 		#Add Stability - Wonder
 		if = {
-			limit = { has_ethic = ethic_fanatic_pacifist }
+			limit = { is_fanatic_pacifist = yes }
 			change_variable = {
 				which = pw_peace_stability_count
 				value = 1
@@ -1063,7 +1063,7 @@ pw_determine_war_drive_modifier = {
 
 		#Add Drive - Fanatic Militarist
 		if = {
-			limit = { has_ethic = ethic_fanatic_militarist }
+			limit = { is_fanatic_militarist = yes }
 			change_variable = {
 				which = pw_war_drive_count
 				value = 1

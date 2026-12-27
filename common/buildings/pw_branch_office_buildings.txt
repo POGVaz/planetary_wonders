@@ -83,10 +83,7 @@ pw_building_bloodsports_arena = {
 
 	triggered_planet_modifier = {
 		potential = {
-			exists = owner
-			owner = {
-				has_ethic = ethic_fanatic_militarist
-			}
+			owner? = { is_fanatic_militarist = yes }
 		}
 		modifier = {
 			job_soldier_add = 100
@@ -108,15 +105,14 @@ pw_building_bloodsports_arena = {
 	}
 
 	on_built = {
-		planet_event = { id = pw_branch_office.110 }
+		carrier_event = { id = pw_branch_office.110 }
 	}
 
 	ai_weight = {
 		weight = 100
 		modifier = {
 			factor = 1.5
-			exists = owner
-			owner = { has_ethic = ethic_fanatic_militarist }
+			owner? = { is_fanatic_militarist = yes }
 		}
 		modifier = {
 			factor = value:pw_pop_factor
@@ -207,10 +203,7 @@ pw_building_meditation_garden = {
 
 	triggered_planet_modifier = {
 		potential = {
-			exists = owner
-			owner = {
-				has_ethic = ethic_fanatic_pacifist
-			}
+			owner? = { is_fanatic_pacifist = yes }
 		}
 		modifier = {
 			job_bureaucrat_add = 100
@@ -232,15 +225,14 @@ pw_building_meditation_garden = {
 	}
 
 	on_built = {
-		planet_event = { id = pw_branch_office.120 }
+		carrier_event = { id = pw_branch_office.120 }
 	}
 
 	ai_weight = {
 		weight = 100
 		modifier = {
 			factor = 1.5
-			exists = owner
-			owner = { has_ethic = ethic_fanatic_pacifist }
+			owner? = { is_fanatic_pacifist = yes }
 		}
 		modifier = {
 			factor = value:pw_pop_factor
@@ -313,6 +305,7 @@ pw_building_innovation_hub = {
 			society_research = 12
 			physics_research = 12
 			engineering_research = 12
+			mult = value:branch_office_value_for_buildings
 		}
 		upkeep = {
 			energy = @pw_building_branch_office_upkeep
@@ -331,10 +324,7 @@ pw_building_innovation_hub = {
 
 	triggered_planet_modifier = {
 		potential = {
-			exists = owner
-			owner = {
-				has_ethic = ethic_fanatic_materialist
-			}
+			owner? = { is_fanatic_materialist = yes }
 		}
 		modifier = {
 			inline_script = { script = jobs/pw/researcher_add AMOUNT = 100 }
@@ -356,15 +346,14 @@ pw_building_innovation_hub = {
 	}
 
 	on_built = {
-		planet_event = { id = pw_branch_office.130 }
+		carrier_event = { id = pw_branch_office.130 }
 	}
 
 	ai_weight = {
 		weight = 100
 		modifier = {
 			factor = 1.5
-			exists = owner
-			owner = { has_ethic = ethic_fanatic_materialist }
+			owner? = { is_fanatic_materialist = yes }
 		}
 		modifier = {
 			factor = value:pw_pop_factor
@@ -435,6 +424,7 @@ pw_building_salvation_shrine = {
 		}
 		produces = {
 			unity = 15
+			mult = value:branch_office_value_for_buildings
 		}
 		upkeep = {
 			energy = @pw_building_branch_office_upkeep
@@ -465,14 +455,7 @@ pw_building_salvation_shrine = {
 
 	triggered_planet_modifier = {
 		potential = {
-			exists = owner
-			owner = {
-				has_ethic = ethic_fanatic_spiritualist
-				# This building is a corporate branch (can be built on non-corporate planet).
-				# So planet owner is not megacorp always.
-	# 			is_megacorp = no
-				# NOT = { has_origin = origin_cybernetic_creed }
-			}
+			owner? = { is_fanatic_spiritualist = yes }
 		}
 		modifier = {
 			job_bureaucrat_add = 100 # priest
@@ -494,15 +477,14 @@ pw_building_salvation_shrine = {
 	}
 
 	on_built = {
-		planet_event = { id = pw_branch_office.140 }
+		carrier_event = { id = pw_branch_office.140 }
 	}
 
 	ai_weight = {
 		weight = 100
 		modifier = {
 			factor = 1.5
-			exists = owner
-			owner = { has_ethic = ethic_fanatic_spiritualist }
+			owner? = { is_fanatic_spiritualist = yes }
 		}
 		modifier = {
 			factor = value:pw_pop_factor
@@ -593,10 +575,7 @@ pw_building_exotic_beauty_center = {
 
 	triggered_planet_modifier = {
 		potential = {
-			exists = owner
-			owner = {
-				has_ethic = ethic_fanatic_xenophile
-			}
+			owner? = { is_fanatic_xenophile = yes }
 		}
 		modifier = {
 			job_bureaucrat_add = 100
@@ -618,15 +597,14 @@ pw_building_exotic_beauty_center = {
 	}
 
 	on_built = {
-		planet_event = { id = pw_branch_office.150 }
+		carrier_event = { id = pw_branch_office.150 }
 	}
 
 	ai_weight = {
 		weight = 100
 		modifier = {
 			factor = 1.5
-			exists = owner
-			owner = { has_ethic = ethic_fanatic_xenophile }
+			owner? = { is_fanatic_xenophile = yes }
 		}
 		modifier = {
 			factor = value:pw_pop_factor
@@ -717,10 +695,7 @@ pw_building_national_pride_gallery = {
 
 	triggered_planet_modifier = {
 		potential = {
-			exists = owner
-			owner = {
-				has_ethic = ethic_fanatic_xenophobe
-			}
+			owner? = { is_fanatic_xenophobe = yes }
 		}
 		modifier = {
 			job_bureaucrat_add = 100
@@ -742,15 +717,14 @@ pw_building_national_pride_gallery = {
 	}
 
 	on_built = {
-		planet_event = { id = pw_branch_office.160 }
+		carrier_event = { id = pw_branch_office.160 }
 	}
 
 	ai_weight = {
 		weight = 100
 		modifier = {
 			factor = 1.5
-			exists = owner
-			owner = { has_ethic = ethic_fanatic_xenophobe }
+			owner? = { is_fanatic_xenophobe = yes }
 		}
 		modifier = {
 			factor = value:pw_pop_factor
@@ -821,6 +795,7 @@ pw_building_aristocracy_tower = {
 		}
 		produces = {
 			energy = 15
+			mult = value:branch_office_value_for_buildings
 		}
 		upkeep = {
 			energy = @pw_building_branch_office_upkeep
@@ -835,7 +810,7 @@ pw_building_aristocracy_tower = {
 
 	inline_script = {
 		script = jobs/pw/clerks_add
-		CONDITION = "owner = { has_ethic = ethic_fanatic_authoritarian } "
+		CONDITION = "owner = { is_fanatic_authoritarian = yes } "
 		AMOUNT = 100
 	}
 
@@ -854,15 +829,14 @@ pw_building_aristocracy_tower = {
 	}
 
 	on_built = {
-		planet_event = { id = pw_branch_office.170 }
+		carrier_event = { id = pw_branch_office.170 }
 	}
 
 	ai_weight = {
 		weight = 100
 		modifier = {
 			factor = 1.5
-			exists = owner
-			owner = { has_ethic = ethic_fanatic_authoritarian }
+			owner? = { is_fanatic_authoritarian = yes }
 		}
 		modifier = {
 			factor = value:pw_pop_factor
@@ -934,6 +908,7 @@ pw_building_factory_city = {
 		produces = {
 			consumer_goods = 8
 			alloys = 6
+			mult = value:branch_office_value_for_buildings
 		}
 		upkeep = {
 			energy = @pw_building_branch_office_upkeep
@@ -958,7 +933,7 @@ pw_building_factory_city = {
 
 	inline_script = {
 		script = jobs/pw/foundry_add
-		OWNER_CONDITION = "has_ethic = ethic_fanatic_egalitarian"
+		OWNER_CONDITION = "is_fanatic_egalitarian = yes"
 		AMOUNT = 1
 	}
 
@@ -977,15 +952,14 @@ pw_building_factory_city = {
 	}
 
 	on_built = {
-		planet_event = { id = pw_branch_office.180 }
+		carrier_event = { id = pw_branch_office.180 }
 	}
 
 	ai_weight = {
 		weight = 100
 		modifier = {
 			factor = 1.5
-			exists = owner
-			owner = { has_ethic = ethic_fanatic_egalitarian }
+			owner? = { is_fanatic_egalitarian = yes }
 		}
 		modifier = {
 			factor = value:pw_pop_factor
@@ -1078,7 +1052,7 @@ pw_building_tax_haven = {
 	}
 
 	on_built = {
-		planet_event = { id = pw_branch_office.190 }
+		carrier_event = { id = pw_branch_office.190 }
 	}
 
 	ai_weight = {

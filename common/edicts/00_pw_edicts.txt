@@ -314,7 +314,7 @@ pw_festival_plaza_justified_conflicts = {
 	}
 
 	allow = {
-		NOT = { has_ethic = ethic_fanatic_pacifist }
+		is_fanatic_pacifist = no
 		any_owned_planet = {
 			has_active_building = pw_building_festival_plaza
 		}
@@ -406,7 +406,7 @@ pw_martial_avenue_something_to_return = {
 	}
 
 	allow = {
-		NOT = { has_ethic = ethic_fanatic_militarist }
+		is_fanatic_militarist = no
 		any_owned_planet = {
 			has_active_building = pw_building_martial_avenue
 		}

@@ -162,11 +162,11 @@ pw_building_transplanetary_logistics_network = {
 	}
 
 	on_built = {
-		planet_event = { id = pw_wonder.1700 }
+		carrier_event = { id = pw_wonder.1700 }
 	}
 
 	# on_destroy = {
-	# 	planet_event = { id = pw_wonder.1703 }
+	# 	carrier_event = { id = pw_wonder.1703 }
 	# }
 
 	ai_weight = {
@@ -208,8 +208,7 @@ pw_building_transplanetary_logistics_network = {
 		}
 		modifier = {
 			factor = 2
-			exists = owner
-			owner = { has_ethic = ethic_fanatic_egalitarian }
+			owner? = { is_fanatic_egalitarian = yes }
 		}
 		modifier = {
 			factor = value:pw_pop_factor
@@ -394,11 +393,11 @@ pw_building_transhabitat_logistics_network = {
 	}
 
 	on_built = {
-		planet_event = { id = pw_wonder.1700 }
+		carrier_event = { id = pw_wonder.1700 }
 	}
 
 	# on_destroy = {
-	# 	planet_event = { id = pw_wonder.1703 }
+	# 	carrier_event = { id = pw_wonder.1703 }
 	# }
 
 	ai_weight = {
@@ -440,8 +439,7 @@ pw_building_transhabitat_logistics_network = {
 		}
 		modifier = {
 			factor = 2
-			exists = owner
-			owner = { has_ethic = ethic_fanatic_egalitarian }
+			owner? = { is_fanatic_egalitarian = yes }
 		}
 		modifier = {
 			factor = value:pw_pop_factor
@@ -635,7 +633,7 @@ pw_building_festival_plaza = {
 	# }
 	
 	on_built = {
-		planet_event = { id = pw_wonder.1900 }
+		carrier_event = { id = pw_wonder.1900 }
 	}
 
 	ai_weight = {
@@ -677,8 +675,7 @@ pw_building_festival_plaza = {
 		}
 		modifier = {
 			factor = 2
-			exists = owner
-			owner = { has_ethic = ethic_fanatic_pacifist }
+			owner? = { is_fanatic_pacifist = yes }
 		}
 		modifier = {
 			factor = 2
@@ -909,7 +906,7 @@ pw_building_nostalgia_paradise = {
 	# }
 	
 	on_built = {
-		planet_event = { id = pw_wonder.2300 }
+		carrier_event = { id = pw_wonder.2300 }
 	}
 
 	ai_weight = {
@@ -1169,7 +1166,7 @@ pw_building_blossoming_preserve = {
 	# }
 	
 	on_built = {
-		planet_event = { id = pw_wonder.2500 }
+		carrier_event = { id = pw_wonder.2500 }
 	}
 
 	ai_weight = {
